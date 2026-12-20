@@ -251,6 +251,79 @@
       height: auto;
     }
 
+    /* Demo */
+    .demo-section { padding-top: 22px; }
+
+    .demo-stage {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: #090e1a;
+    }
+
+    .demo-stage.is-portrait {
+      max-width: 390px;
+      aspect-ratio: 9 / 16;
+    }
+
+    .demo-stage video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #090e1a;
+    }
+
+    .demo-metrics {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .demo-metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #d6e2ef;
+    }
+
+    .demo-metric strong {
+      color: #7ee787;
+    }
+
+    .demo-hint {
+      margin: 14px auto 0;
+      max-width: 660px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 40px 0 28px; }
+      section { padding: 40px 0; }
+      .demo-stage {
+        max-width: min(380px, 100%);
+        aspect-ratio: 9 / 16;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 13px;
+        margin-right: 0;
+      }
+    }
+
     /* Sections */
     section { padding: 54px 0; }
 
@@ -435,6 +508,7 @@
 
       <div class="nav-actions">
         <nav class="nav-links">
+          <a href="#demo" data-i18n="nav_demo">Demo</a>
           <a href="#features" data-i18n="nav_features">Features</a>
           <a href="#compare" data-i18n="nav_compare">Free vs Pro</a>
           <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
@@ -492,6 +566,37 @@
         <div class="hero-frame">
           <img src="checkout_hero_16x9.png" alt="Sound Toolkits Pro desktop application interface showing audio diagnosis, Adaptive Studio Polish, and A/B waveform preview" />
         </div>
+      </div>
+    </section>
+
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="demo_title">Hear 10s Before &amp; After in Real Time</h2>
+        <p class="section-sub" data-i18n="demo_sub">
+          Same raw acoustic passage played unfiltered first (00:00–00:10), then cleaned &amp; finished offline by Sound Toolkits Pro (00:10–00:20).
+        </p>
+
+        <div class="demo-stage" id="demo-stage">
+          <video
+            id="demo-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="demo_poster_16x9.jpg"
+            src="demo_before_after_16x9.mp4"
+            aria-label="Sound Toolkits Pro 20-second Before and After audio demo"
+          ></video>
+        </div>
+
+        <div class="demo-metrics">
+          <div class="demo-metric"><span data-i18n="dm_hum_lbl">50 Hz Hum:</span> <strong data-i18n="dm_hum_val">-22.1 dB removed</strong></div>
+          <div class="demo-metric"><span data-i18n="dm_hiss_lbl">Room Hiss:</span> <strong data-i18n="dm_hiss_val">-12.2 dB cleaner</strong></div>
+          <div class="demo-metric"><span data-i18n="dm_master_lbl">Master:</span> <strong data-i18n="dm_master_val">Acoustic 75% • -14.0 LUFS • 0 Clip</strong></div>
+        </div>
+
+        <p class="demo-hint" data-i18n="demo_hint">
+          Tip: Put on headphones and listen closely to the quiet pause at 0:01 (Raw) vs 0:11 (Pro).
+        </p>
       </div>
     </section>
 
@@ -670,6 +775,7 @@
     const I18N = {
       en: {
         by_studio: "by Happy Studio",
+        nav_demo: "Demo",
         nav_features: "Features",
         nav_compare: "Free vs Pro",
         nav_pricing: "Pricing",
@@ -684,6 +790,15 @@
         pill_os: "macOS (Apple Silicon) • Windows x64 • Linux x64",
         pill_offline: "100% Offline — Zero Cloud Uploads",
         pill_devices: "One-Time Purchase • 2 Devices • Desktop GUI + CLI",
+        demo_title: "Hear 10s Before & After in Real Time",
+        demo_sub: "Same raw acoustic passage played unfiltered first (00:00–00:10), then cleaned & finished offline by Sound Toolkits Pro (00:10–00:20).",
+        dm_hum_lbl: "50 Hz Hum:",
+        dm_hum_val: "-22.1 dB removed",
+        dm_hiss_lbl: "Room Hiss:",
+        dm_hiss_val: "-12.2 dB cleaner",
+        dm_master_lbl: "Master:",
+        dm_master_val: "Acoustic 75% • -14.0 LUFS • 0 Clip",
+        demo_hint: "Tip: Put on headphones and listen closely to the quiet pause at 0:01 (Raw) vs 0:11 (Pro).",
         feat_title: "Built for Musicians, Podcasters & Video Creators",
         feat_sub: "No complex DAW plugins or monthly cloud subscriptions required. Drag & drop a recording, audition A/B instantly, and export broadcast-ready files locally.",
         f1_badge: "Transparent Denoise",
@@ -751,6 +866,7 @@
       },
       vi: {
         by_studio: "bởi Happy Studio",
+        nav_demo: "Nghe thử",
         nav_features: "Tính năng",
         nav_compare: "Free vs Pro",
         nav_pricing: "Bảng giá",
@@ -765,6 +881,15 @@
         pill_os: "macOS (Apple Silicon) • Windows x64 • Linux x64",
         pill_offline: "Chạy 100% Offline — Không Upload File",
         pill_devices: "Mua 1 Lần Vĩnh Viễn • 2 Thiết Bị • Giao diện + CLI",
+        demo_title: "Nghe Thử Trực Tiếp 10s Trước & Sau Xử Lý",
+        demo_sub: "Cùng 1 đoạn thu mộc phát bản gốc trước (00:00–00:10), sau đó phát bản đã khử nhiễu & làm đẹp offline bằng Sound Toolkits Pro (00:10–00:20).",
+        dm_hum_lbl: "Ù điện 50 Hz:",
+        dm_hum_val: "Giảm -22.1 dB",
+        dm_hiss_lbl: "Tiếng xì nền:",
+        dm_hiss_val: "Sạch hơn -12.2 dB",
+        dm_master_lbl: "Master:",
+        dm_master_val: "Acoustic 75% • -14.0 LUFS • 0 Clip",
+        demo_hint: "Mẹo: Đeo tai nghe và chú ý đoạn nghỉ ở giây 0:01 (Gốc) so với giây 0:11 (Pro).",
         feat_title: "Thiết Kế Riêng Cho Người Hát Cover, Podcast & Làm Video",
         feat_sub: "Không cần biết DAW phức tạp, không phí thuê bao hàng tháng. Kéo thả file, nghe thử A/B ngay và xuất bản chuẩn phát hành trên máy của bạn.",
         f1_badge: "Khử nhiễu trong suốt",
@@ -843,6 +968,61 @@
           el.textContent = dict[key];
         }
       });
+    }
+
+    const DEMO_SOURCES = {
+      desktop: { src: "demo_before_after_16x9.mp4", poster: "demo_poster_16x9.jpg", portrait: false },
+      mobile: { src: "demo_before_after_9x16.mp4", poster: "demo_poster_9x16.jpg", portrait: true },
+    };
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
+
+    function syncResponsiveDemoVideo() {
+      const video = document.getElementById("demo-video");
+      const stage = document.getElementById("demo-stage");
+      if (!video || !stage) return;
+
+      const target = mobileQuery.matches ? DEMO_SOURCES.mobile : DEMO_SOURCES.desktop;
+      stage.classList.toggle("is-portrait", target.portrait);
+      video.setAttribute("poster", target.poster);
+
+      if (video.dataset.currentSrc === target.src) {
+        return;
+      }
+
+      const initialAttr = video.getAttribute("src");
+      if (!video.dataset.currentSrc && initialAttr === target.src) {
+        video.dataset.currentSrc = target.src;
+        return;
+      }
+
+      const resumeTime = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+      const shouldResumePlay = !video.paused && !video.ended;
+
+      video.dataset.currentSrc = target.src;
+      video.src = target.src;
+      video.load();
+
+      if (resumeTime > 0 || shouldResumePlay) {
+        video.addEventListener(
+          "loadedmetadata",
+          () => {
+            if (resumeTime > 0 && resumeTime < (video.duration || Infinity)) {
+              video.currentTime = resumeTime;
+            }
+            if (shouldResumePlay) {
+              video.play().catch(() => {});
+            }
+          },
+          { once: true }
+        );
+      }
+    }
+
+    syncResponsiveDemoVideo();
+    if (typeof mobileQuery.addEventListener === "function") {
+      mobileQuery.addEventListener("change", syncResponsiveDemoVideo);
+    } else if (typeof mobileQuery.addListener === "function") {
+      mobileQuery.addListener(syncResponsiveDemoVideo);
     }
   </script>
 </body>
